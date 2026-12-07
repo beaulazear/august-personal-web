@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Several Conversations on One Page | Implementation Guide</title>
+
+  <!-- Viafoura meta tags. The page's own container is P5000. It is used only
+       by the optional article conversation (?article=1). The three sections
+       below each name their own container with vf-container-id. -->
+  <meta name="vf:container_id" content="P5000">
+  <meta property="og:url" content="https://www.beaulazear.com/viafoura-demo/multi-conversations.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Several Conversations on One Page">
+  <meta property="og:description" content="Three conversations on one page, all loaded with the page, to test comment links and notification links.">
+  <meta property="og:image" content="https://www.beaulazear.com/viafoura-demo/assets/share-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Site assets -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script src="assets/site.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/dark-mode.css">
+
+  <style>
+    html.dark .demo {
+      background: #2a262b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://www.beaulazear.com/" class="brand" title="Back to beaulazear.com"><img src="assets/viafoura-icon-red.webp" alt="" width="28" height="28">Beau's Viafoura Implementation</a>
+    <nav>
+      <a href="all-products.html">All Products</a>
+      <a href="conversations.html">Conversations</a>
+      <a href="multi-conversations.html" aria-current="page">Several Conversations</a>
+      <a href="live-blog.html">Live Blog</a>
+      <a href="live-qa.html">Live Q&A</a>
+      <a href="live-chat.html">Live Chat</a>
+      <a href="polls.html">Polls</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="community.html">Community Tools</a>
+      <a href="spa.html">SPA Demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="main-content">
+      <article>
+        <h1>Several Conversations on One Page</h1>
+
+        <div class="byline">
+          <div class="author">
+            <span>Implementation Guide</span>
+          </div>
+          <time datetime="2026-12-07">December 7, 2026</time>
+          <span>Deep-link test</span>
+        </div>
+
+        <p>This page has three conversations, one per section, and all three load with the page. It tests whether a comment link or a bell notification for a comment opens the right conversation and goes to that comment.</p>
+        <p><strong>Two versions of the page:</strong></p>
+        <ul>
+          <li><a href="multi-conversations.html">This page as is</a>: only the three section conversations (<code>P5001</code>, <code>P5002</code>, <code>P5003</code>).</li>
+          <li><a href="multi-conversations.html?article=1">With <code>?article=1</code></a>: also adds the article's own conversation at the bottom (<code>P5000</code>, from the page's <code>vf:container_id</code>), as on Daily Kos story pages.</li>
+        </ul>
+        <p><strong>How to test:</strong> post a comment in section 2 or 3 with one account, reply to it with a second account, then click the first account's bell notification. Also copy a comment's share link and open it in a new tab. Note which conversation opens, and whether the page scrolls to the comment.</p>
+      </article>
+
+      <section class="demo" aria-label="Section 1 conversation">
+        <div class="demo-label">Section 1 · Conversations <code>P5001</code></div>
+        <h2>Section 1: Morning update</h2>
+        <p>The first update of the day. Comments here belong to container <code>P5001</code>.</p>
+        <div class="viafoura">
+          <vf-conversations vf-container-id="P5001" limit="5" reply-limit="2" sort="newest"></vf-conversations>
+        </div>
+      </section>
+
+      <section class="demo" aria-label="Section 2 conversation">
+        <div class="demo-label">Section 2 · Conversations <code>P5002</code></div>
+        <h2>Section 2: Midday update</h2>
+        <p>The second update. Comments here belong to container <code>P5002</code>.</p>
+        <div class="viafoura">
+          <vf-conversations vf-container-id="P5002" limit="5" reply-limit="2" sort="newest"></vf-conversations>
+        </div>
+      </section>
+
+      <section class="demo" aria-label="Section 3 conversation">
+        <div class="demo-label">Section 3 · Conversations <code>P5003</code></div>
+        <h2>Section 3: Evening update</h2>
+        <p>The last update. Comments here belong to container <code>P5003</code>.</p>
+        <div class="viafoura">
+          <vf-conversations vf-container-id="P5003" limit="5" reply-limit="2" sort="newest"></vf-conversations>
+        </div>
+      </section>
+
+      <!-- Article conversation, added only with ?article=1. It has no
+           vf-container-id, so it uses the page's vf:container_id (P5000). -->
+      <div id="article-conversation-slot"></div>
+      <script>
+        (function () {
+          if (new URLSearchParams(location.search).get('article') !== '1') return;
+          var slot = document.getElementById('article-conversation-slot');
+          slot.outerHTML =
+            '<section class="demo" aria-label="Article conversation">' +
+            '<div class="demo-label">Article conversation <code>P5000</code></div>' +
+            '<h2>Comments on the whole article</h2>' +
+            '<div class="viafoura"><vf-conversations limit="5" reply-limit="2" sort="newest"></vf-conversations></div>' +
+            '</section>';
+        })();
+      </script>
+    </div>
+
+    <!-- Viafoura Tray Trigger -->
+    <div class="viafoura">
+      <vf-tray-trigger floating="true"></vf-tray-trigger>
+    </div>
+  </main>
+
+  <!-- Viafoura SDK -->
+  <script async src="https://cdn.viafoura.net/entry/index.js"></script>
+</body>
+</html>
